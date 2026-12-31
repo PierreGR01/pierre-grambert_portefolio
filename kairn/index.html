@@ -892,7 +892,7 @@
           <div class="hero-text">
             <h1 itemprop="name">Kairn Design Studio</h1>
             <p class="hero-tagline">Embedded interfaces for two hardware products</p>
-            <p class="hero-subtitle" itemprop="description">A freelance mission designing the screens of an e-bike motor ecosystem for Aventon and of a networked avalanche transceiver for a major European brand. Fixed displays, no touch input, gloved hands, and information that has to be read while moving or while running a search.</p>
+            <p class="hero-subtitle" itemprop="description">A freelance mission designing the screens of an e-bike motor ecosystem for Aventon and of a networked avalanche transceiver for a major European brand. Small fixed displays, gloved hands, and information that has to be read while moving or while running a search.</p>
 
             <ul class="tags" aria-label="Skills and tools">
               <li>Embedded UI Design</li>
@@ -914,8 +914,8 @@
 
           <div class="hero-image">
             <figure>
-              <img class="figure-image" data-id="IMAGE_01" src="../assets/build/KAIRN/selec/IMAGE_01.png" alt="Aventon handlebar dashboard, in place on the bike">
-              <figcaption>Handlebar dashboard of the Aventon motor ecosystem, shipped hardware</figcaption>
+              <img class="figure-image" data-id="IMAGE_01" src="../assets/build/KAIRN/selec/IMAGE_01.png" alt="Aventon top-tube display, in place on the bike">
+              <figcaption>Top-tube touchscreen of the Aventon motor ecosystem, shipped hardware</figcaption>
             </figure>
           </div>
 
@@ -970,10 +970,10 @@
             <div>
               <dl class="info-list">
                 <dt>Products designed</dt>
-                <dd>Aventon e-bike motor ecosystem: a top-tube display for glanceable reading, and a handlebar dashboard for structured navigation.<br><br>Networked avalanche transceiver for a major European brand: search interface for a device that exchanges data with the other transceivers around it.</dd>
+                <dd>Aventon e-bike motor ecosystem: a small top-tube display for quick reading, and a handlebar dashboard for longer navigation.<br><br>Networked avalanche transceiver for a major European brand: search interface for a device that exchanges data with the other transceivers around it.</dd>
 
                 <dt>Physical constraints</dt>
-                <dd>Hardware-bound screens, no touch input. Operated with gloves, in rain, direct sunlight and sub-zero temperatures. On the transceiver, a segment LCD with a fixed, countable vocabulary of shapes.</dd>
+                <dd>Hardware-bound screens, operated with gloves, in rain, direct sunlight and sub-zero temperatures.<br><br>Aventon: the top-tube display is a small touchscreen that can be locked. The handlebar dashboard has no touch input and is operated with remotes on the handlebar.<br><br>Transceiver: no touch input, and a segment LCD with a fixed, countable vocabulary of shapes.</dd>
 
                 <dt>Current status</dt>
                 <dd>Aventon UI system shipped in the production hardware. Transceiver track ongoing.</dd>
@@ -990,7 +990,7 @@
           <h2 id="problem-heading" class="section-heading">The problem</h2>
 
           <p class="body-text">Both products are read by someone who cannot stop what they are doing. A rider on a trail keeps their hands on the bars and their attention on the ground ahead. A rescuer runs a search under time pressure, with degraded motor control from the cold.</p>
-          <p class="body-text">The e-bike question was one of subtraction. How small can a unit of information be and still be unambiguous at arm's length, in bright light, in half a second.</p>
+          <p class="body-text">The e-bike question was one of subtraction. How small can a unit of information be and still be unambiguous at arm's length, in bright light, while riding?</p>
           <p class="body-text">The transceiver posed the opposite question. The brand is developing a networked generation of the device: each transceiver becomes a node, and searchers and buried victims form a temporary network in the avalanche field. A conventional transceiver picks up a transmitting device within roughly a hundred metres and shows a direction. A networked one can also report that a victim is already being searched by someone else, that a signal exists far beyond the usual range, and that a victim has been marked because they are located and being dug out.</p>
           <p class="body-text">Knowing that changes what a rescuer does next, so the device also lets them choose which signal to pursue rather than always following the nearest one. That information matters most on large-scale, multi-victim rescues, which in practice means professional teams. The device still ships to anyone who walks into a shop. So the interface had to carry a larger set of states on a segment LCD, without making the basic search harder for the person who will only ever run one.</p>
 
@@ -1039,15 +1039,15 @@
             <article class="decision-card">
               <span class="card-label">Decision 01</span>
               <h3>One design language, two divergent layouts</h3>
-              <p>The top-tube display and the handlebar dashboard share type scale, colour coding and iconography, managed as Figma Variables. Their layout logic separates from there, because one is read without looking and the other is navigated on purpose.</p>
+              <p>The top-tube display and the handlebar dashboard share type scale, colour coding and iconography, managed as Figma Variables. Their layouts then follow how each one is used: a few touches on a small screen for the top tube, longer navigation with the remotes for the handlebar.</p>
               <p class="card-cost"><strong>Cost:</strong> two layout systems maintained against a single token set, and every token change verified twice.</p>
             </article>
 
             <article class="decision-card">
               <span class="card-label">Decision 02</span>
-              <h3>Three data points on the top-tube display</h3>
-              <p>Anything not readable in under 300 milliseconds came off the primary screen. What stayed: battery level, assist mode, speed. The rest moved to the dashboard, behind deliberate input.</p>
-              <p class="card-cost"><strong>Cost:</strong> riders who want more at a glance have to look at the second screen, and the split needs explaining once in the product.</p>
+              <h3>Two readings at a time on the top-tube display</h3>
+              <p>The clock, the battery level and the assist mode keep the same place on every ride screen. Between them, the rider sees two readings at a time, such as speed, range, trip time, compass or slope. Status and settings sit behind deliberate input.</p>
+              <p class="card-cost"><strong>Cost:</strong> riders who want more at a glance have to change screens.</p>
             </article>
           </div>
 
@@ -1055,9 +1055,9 @@
             <div class="figure-grid figure-grid--3col" style="margin-top: 0;">
               <img class="figure-image" loading="lazy" decoding="async" data-id="IMAGE_05a-1" src="../assets/build/KAIRN/selec/IMAGE_05a-1.png" alt="Top-tube display, compass and slope screen">
               <img class="figure-image" loading="lazy" decoding="async" data-id="IMAGE_05a-2" src="../assets/build/KAIRN/selec/IMAGE_05a-2.jpg" alt="Top-tube display, range and trip time screen">
-              <img class="figure-image" loading="lazy" decoding="async" data-id="IMAGE_05a-3" src="../assets/build/KAIRN/selec/IMAGE_05a-3.png" alt="Handlebar dashboard, status info menu">
+              <img class="figure-image" loading="lazy" decoding="async" data-id="IMAGE_05a-3" src="../assets/build/KAIRN/selec/IMAGE_05a-3.png" alt="Top-tube display, status info menu">
             </div>
-            <figcaption>Handlebar display screens — glanceable ride data alongside a deeper status menu, reached only through intentional input.</figcaption>
+            <figcaption>Top-tube display: compass and slope, range and trip time, and the status menu, reached only through deliberate input</figcaption>
           </figure>
 
           <!-- Track B — Networked avalanche transceiver -->
@@ -1101,7 +1101,7 @@
         <section id="process" aria-labelledby="process-heading" class="section-content">
           <h2 id="process-heading" class="section-heading">Process and iterations</h2>
 
-          <p class="body-text">Wireframes stayed rough on purpose. The questions at that stage concerned legibility alone: what is still readable when you squint, at arm's length, in bright light, in half a second. Visual treatment came after the hierarchy held.</p>
+          <p class="body-text">Wireframes stayed rough on purpose. The questions at that stage concerned legibility alone: what is still readable when you squint, at arm's length, in bright light. Visual treatment came after the hierarchy held.</p>
           <p class="body-text">The transceiver work ran against the segment budget throughout. Early versions expressed network states with short abbreviations, which the display could technically render and which failed as soon as they were read cold, without training. Moving to marks attached to each signal cost fewer segments and removed the reading step.</p>
           <p class="body-text">Handoff for Aventon went to a firmware team working with pixel budgets rather than CSS. The design system was documented in those terms: fixed sizes, states enumerated one by one, nothing left to resolve at runtime.</p>
 
@@ -1123,7 +1123,7 @@
 
           <span class="section-label" style="margin-top: 28px;">What this project sharpened in my practice</span>
           <p class="body-text">A hardware budget settles arguments that research alone leaves open. When the display offers a countable number of segments, feature scope stops being a matter of opinion.</p>
-          <p class="body-text">Designing for a user with no attention to spare transfers well beyond hardware. Most professional tools are used by someone in the middle of something else, and the 300ms test applies to them too.</p>
+          <p class="body-text">Designing for a user with no attention to spare transfers well beyond hardware. Most professional tools are used by someone in the middle of something else.</p>
           <p class="body-text">A design system for firmware is a different object than one for the web. Enumerated states, fixed dimensions, no interpolation.</p>
 
           <span class="section-label" style="margin-top: 28px;">What I would do differently</span>
@@ -1139,7 +1139,7 @@
 
           <figure style="margin-top: 40px;">
             <img class="figure-image" loading="lazy" decoding="async" data-id="IMAGE_07" src="../assets/build/KAIRN/selec/IMAGE_07.png" alt="Aventon handlebar dashboard showing live ride data">
-            <figcaption>Motor ecosystem on the market, UI system from this mission</figcaption>
+            <figcaption>The handlebar dashboard, with its remote under the rider's thumb. Motor ecosystem on the market, UI system from this mission</figcaption>
           </figure>
         </section>
 

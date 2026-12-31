@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Resume — Pierre Grambert, UX/Product Designer</title>
-  <meta name="description" content="10+ years designing data-driven interfaces, geospatial tools, and design systems for industry and public institutions. Figma, Storybook, GitHub, AI-assisted workflows." />
+  <title>Resume — Pierre Grambert, Senior Product Designer (UX/UI)</title>
+  <meta name="description" content="Senior Product Designer (UX/UI) in Grenoble. Open-source data catalogue used by IGN, five Copernicus Marine applications, shipped e-bike displays." />
   <link rel="canonical" href="https://pierregrambert.fr/my-resume.html" />
 
   <!-- Open Graph -->
-  <meta property="og:title" content="Resume — Pierre Grambert, UX/Product Designer" />
-  <meta property="og:description" content="10+ years designing data-driven interfaces, geospatial tools, and design systems for industry and public institutions. Figma, Storybook, GitHub, AI-assisted workflows." />
+  <meta property="og:title" content="Resume — Pierre Grambert, Senior Product Designer (UX/UI)" />
+  <meta property="og:description" content="Senior Product Designer (UX/UI) in Grenoble. Open-source data catalogue used by IGN, five Copernicus Marine applications, shipped e-bike displays." />
   <meta property="og:image" content="https://pierregrambert.fr/assets/build/favicon/favicon-512.png" />
   <meta property="og:type" content="profile" />
   <meta property="og:url" content="https://pierregrambert.fr/my-resume.html" />
@@ -23,7 +23,7 @@
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@200&family=Inter:wght@200&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@200;400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
 
   <!-- Font Awesome (social icons) -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
@@ -56,63 +56,109 @@
 
     html {
       overflow-x: hidden;
+      scroll-padding-top: 70px;   /* the sticky header never covers the focused link */
+    }
+
+    /* same type scale as the Mercator Ocean page */
+    :root {
+      --accent: rgb(130, 225, 255);
+      --title: rgb(235, 235, 240);
+      --text: rgb(208, 208, 214);
+      --quiet: rgb(182, 182, 190);
+      --line: rgba(165, 165, 165, 0.15);
+      --col-title: 270px;
+      --col-text: 710px;
+      --gap: 60px;
+    }
+
+    body {
+      background: transparent;
+      min-height: 100vh;
+      color: var(--text);
+      font-family: Inter, "Helvetica Neue", Helvetica, Arial, sans-serif;
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+
+    p, li {
+      text-wrap: pretty;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    a:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 4px;
     }
 
     /* ─────────────────────────────────────────────────────────
-       Body — animated gradient background
+       Page background — fixed div so backdrop-filter can blur it
     ───────────────────────────────────────────────────────── */
-    body {
-      --x1: 80%; --y1: 55%;
-      --x2: 20%; --y2: 65%;
-      --x3: 50%; --y3: 100%;
-
+    .page-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
       background:
         radial-gradient(circle at var(--x1) var(--y1), rgba(0, 0, 255, 0.5)  0%, transparent  40%),
         radial-gradient(circle at var(--x2) var(--y2), rgb(40, 0, 90)         0%, transparent  90%),
         radial-gradient(circle at var(--x3) var(--y3), rgb(30, 0, 5)         50%, transparent 200%);
-
-      min-height: 100vh;
       animation: gradient 6s ease-in-out infinite alternate;
-
-      color: rgb(200, 200, 205);
-      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-      font-size: 14px;
-      line-height: 1.7;
-      overflow-x: hidden;
     }
 
     /* ─────────────────────────────────────────────────────────
-       Layout
+       Layout — a title on the left, its text on the right
     ───────────────────────────────────────────────────────── */
     .container {
       max-width: 1080px;
       margin: 0 auto;
+      padding: 54px 20px 0;
+      position: relative;
+    }
+
+    .section-divider {
+      border: none;
+      border-top: 1px solid var(--line);
+      margin: 0;
+    }
+
+    .section {
+      padding: 44px 0 56px;
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: var(--col-title) minmax(0, var(--col-text));
+      gap: var(--gap);
+      align-items: start;
+    }
+
+    /* ─────────────────────────────────────────────────────────
+       Sticky header
+    ───────────────────────────────────────────────────────── */
+    .sticky-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background: rgba(44, 44, 68, 0.84);
+      backdrop-filter: blur(45px);
+      -webkit-backdrop-filter: blur(45px);
+      border-bottom: 1px solid rgba(130, 225, 255, 0.18);
+    }
+
+    .sticky-header__inner {
+      max-width: 1080px;
+      margin: 0 auto;
       padding: 0 20px;
-    }
-
-    /* ─────────────────────────────────────────────────────────
-       Section label — shared across all sections
-    ───────────────────────────────────────────────────────── */
-    .section-label {
-      font-family: "Titillium Web", sans-serif;
-      font-size: 11px;
-      font-weight: 200;
-      letter-spacing: 5px;
-      color: rgb(130, 225, 255);
-      text-transform: uppercase;
-      margin-bottom: 28px;
-      opacity: 1;
-    }
-
-    /* ─────────────────────────────────────────────────────────
-       Section 1 — Header
-    ───────────────────────────────────────────────────────── */
-    .section-header {
-      padding-bottom: 60px;
-    }
-
-    .header-title-row {
-      padding: 40px 0 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 54px;
     }
 
     .site-name {
@@ -121,11 +167,9 @@
       font-size: 11px;
       font-weight: 200;
       letter-spacing: 4px;
-      color: rgb(130, 225, 255);
+      color: var(--accent);
       text-transform: uppercase;
       text-decoration: none;
-      margin-bottom: 8px;
-      opacity: 1;
       transition: opacity 0.2s ease;
     }
 
@@ -133,480 +177,243 @@
       opacity: 0.7;
     }
 
-    .site-title {
-      font-family: "Titillium Web", sans-serif;
-      font-size: 56px;
-      font-weight: 200;
-      letter-spacing: 22px;
-      line-height: 80px;
-      color: rgb(235, 235, 240);
-      text-transform: uppercase;
-      margin-right: -22px;
-    }
-
-    .header-title-row hr {
-      border: none;
-      border-top: 1px solid rgb(165, 165, 165);
-      width: 300px;
-      margin: 12px 0 0 0;
-      opacity: 0.4;
-    }
-
-    .identity-block {
-      display: flex;
-      align-items: center;
-      gap: 0;
-      padding: 36px 0 0;
-      flex-wrap: wrap;
-      gap: 0;
-    }
-
-    .identity-item {
-      font-family: Inter, sans-serif;
-      font-size: 13px;
-      font-weight: 200;
-      color: rgb(175, 175, 180);
-      letter-spacing: 0.5px;
-      padding: 0 24px;
-    }
-
-    .identity-item:first-child {
-      padding-left: 0;
-    }
-
-    .identity-item + .identity-item {
-      border-left: 1px solid rgba(165, 165, 165, 0.3);
-    }
-
-    /* the PDF version of this page, beside the identity items */
-    .btn-download {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 5px 14px;
-      border: 1px solid rgba(130, 225, 255, 0.5);
-      color: rgb(130, 225, 255);
-      /* frosted like the top bar, but dark: the moving background blurs behind it */
-      background: rgba(14, 16, 38, 0.5);
-      -webkit-backdrop-filter: blur(45px) saturate(1.3);
-      backdrop-filter: blur(45px) saturate(1.3);
-      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-      font-size: 11px;
-      font-weight: 400;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      text-decoration: none;
-      transition: background 0.2s ease, border-color 0.2s ease;
-    }
-
-    .btn-download:hover {
-      background: rgba(29, 43, 66, 0.54);
-      border-color: rgb(130, 225, 255);
-    }
-
-    .btn-download svg {
-      flex-shrink: 0;
-      opacity: 0.8;
-    }
-
-    /* ─────────────────────────────────────────────────────────
-       Section divider shared
-    ───────────────────────────────────────────────────────── */
-    .section-divider {
-      border: none;
-      border-top: 1px solid rgba(165, 165, 165, 0.15);
-      margin: 0;
-    }
-
-    /* ─────────────────────────────────────────────────────────
-       Section 2 — Profile statement
-    ───────────────────────────────────────────────────────── */
-    .section-statement {
-      padding: 60px 0;
-    }
-
-    .statement-text {
-      max-width: 800px;
-    }
-
-    .statement-lead {
-      font-family: Inter, sans-serif;
-      font-size: 20px;
-      font-weight: 200;
-      color: rgb(220, 220, 225);
-      line-height: 1.65;
-      margin-bottom: 22px;
-    }
-
-    .statement-body {
-      font-family: Inter, sans-serif;
-      font-size: 15px;
-      font-weight: 200;
-      color: rgb(190, 190, 195);
-      line-height: 1.9;
-    }
-
-    /* ─────────────────────────────────────────────────────────
-       Section 3 — Core Skills
-    ───────────────────────────────────────────────────────── */
-    .section-skills {
-      padding: 60px 0;
-    }
-
-    .skills-grid {
-      display: flex;
-      gap: 20px;
-    }
-
-    .skill-card {
-      flex: 1;
-      border: 1px solid rgba(130, 225, 255, 0.14);
-      padding: 28px 24px 32px;
-      /* frosted like the top bar, but dark: the moving background blurs behind the card */
-      background: rgba(14, 16, 38, 0.5);
-      -webkit-backdrop-filter: blur(45px) saturate(1.3);
-      backdrop-filter: blur(45px) saturate(1.3);
-    }
-
-    .skill-card-title {
-      font-family: "Titillium Web", sans-serif;
-      font-size: 13px;
-      font-weight: 200;
-      letter-spacing: 3px;
-      color: rgb(235, 235, 240);
-      text-transform: uppercase;
-      margin-bottom: 22px;
-      padding-bottom: 16px;
-      border-bottom: 1px solid rgba(130, 225, 255, 0.18);
-    }
-
-    .skill-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 11px;
-    }
-
-    .skill-list li {
-      font-family: Inter, sans-serif;
-      font-size: 14px;
-      font-weight: 200;
-      color: rgb(185, 185, 192);
-      line-height: 1.65;
-      padding-left: 14px;
-      position: relative;
-    }
-
-    .skill-list li::before {
-      content: '';
-      position: absolute;
-      left: 0;
-      top: 11px;
-      width: 5px;
-      height: 1px;
-      background: rgb(130, 225, 255);
-      opacity: 0.55;
-    }
-
-    /* ─────────────────────────────────────────────────────────
-       Section 4 — Tools & Stack
-    ───────────────────────────────────────────────────────── */
-    .section-tools {
-      padding: 60px 0;
-    }
-
-    .tools-grid {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .tools-row {
-      display: grid;
-      grid-template-columns: 200px 1fr;
-      gap: 0 48px;
-      align-items: baseline;
-    }
-
-    .tools-category {
-      font-family: "Titillium Web", sans-serif;
-      font-size: 11px;
-      font-weight: 200;
-      letter-spacing: 3px;
-      color: rgb(160, 160, 168);
-      text-transform: uppercase;
-    }
-
-    .tools-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .tools-tag {
-      font-family: Inter, sans-serif;
-      font-size: 12px;
-      font-weight: 200;
-      color: rgb(130, 225, 255);
-      border: 1px solid rgba(130, 225, 255, 0.28);
-      padding: 3px 11px;
-      letter-spacing: 0.3px;
-      white-space: nowrap;
-      /* frosted like the top bar, but dark: the moving background blurs behind it */
-      background: rgba(14, 16, 38, 0.5);
-      -webkit-backdrop-filter: blur(45px) saturate(1.3);
-      backdrop-filter: blur(45px) saturate(1.3);
-    }
-
-    /* ─────────────────────────────────────────────────────────
-       Section 5 — Professional Experience
-    ───────────────────────────────────────────────────────── */
-    .section-experience {
-      padding: 60px 0;
-    }
-
-    .experience-list {
-      display: flex;
-      flex-direction: column;
-      gap: 52px;
-    }
-
-    .experience-entry {
-      display: grid;
-      grid-template-columns: 200px 1fr;
-      gap: 0 48px;
-    }
-
-    .experience-meta {
-      padding-top: 2px;
-    }
-
-    .experience-company {
-      font-family: "Titillium Web", sans-serif;
-      font-size: 14px;
-      font-weight: 200;
-      letter-spacing: 3px;
-      color: rgb(235, 235, 240);
-      text-transform: uppercase;
-      margin-bottom: 8px;
-    }
-
-    .experience-role {
-      font-family: Inter, sans-serif;
-      font-size: 12px;
-      font-weight: 200;
-      color: rgb(130, 225, 255);
-      letter-spacing: 0.5px;
-      margin-bottom: 6px;
-    }
-
-    .experience-period {
-      font-family: Inter, sans-serif;
-      font-size: 11px;
-      font-weight: 200;
-      color: rgb(145, 145, 152);
-      letter-spacing: 0.5px;
-    }
-
-    .btn-recommendation {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      margin-top: 16px;
-      padding: 5px 14px;
-      border: 1px solid rgba(130, 225, 255, 0.5);
-      color: rgb(130, 225, 255);
-      /* frosted like the top bar, but dark: the moving background blurs behind it */
-      background: rgba(14, 16, 38, 0.5);
-      -webkit-backdrop-filter: blur(45px) saturate(1.3);
-      backdrop-filter: blur(45px) saturate(1.3);
-      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-      font-size: 11px;
-      font-weight: 400;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      text-decoration: none;
-      transition: background 0.2s ease, border-color 0.2s ease;
-    }
-
-    .btn-recommendation:hover {
-      background: rgba(29, 43, 66, 0.54);
-      border-color: rgb(130, 225, 255);
-    }
-
-    .btn-recommendation svg {
-      flex-shrink: 0;
-      opacity: 0.8;
-    }
-
-    .experience-content p {
-      font-family: Inter, sans-serif;
-      font-size: 14.5px;
-      font-weight: 200;
-      color: rgb(190, 190, 197);
-      line-height: 1.85;
-      margin-bottom: 16px;
-    }
-
-    .experience-content ul {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-    }
-
-    .experience-content li {
-      font-family: Inter, sans-serif;
-      font-size: 14.5px;
-      font-weight: 200;
-      color: rgb(185, 185, 192);
-      line-height: 1.75;
-      padding-left: 14px;
-      position: relative;
-    }
-
-    .experience-content li::before {
-      content: '';
-      position: absolute;
-      left: 0;
-      top: 12px;
-      width: 5px;
-      height: 1px;
-      background: rgb(130, 225, 255);
-      opacity: 0.55;
-    }
-
-    /* ─────────────────────────────────────────────────────────
-       Section 6 — Education
-    ───────────────────────────────────────────────────────── */
-    .section-education {
-      padding: 60px 0;
-    }
-
-    .education-list {
-      display: flex;
-      flex-direction: column;
-      gap: 28px;
-    }
-
-    .education-entry {
-      display: grid;
-      grid-template-columns: 200px 1fr;
-      gap: 0 48px;
-    }
-
-    .education-year {
-      font-family: Inter, sans-serif;
-      font-size: 11px;
-      font-weight: 200;
-      color: rgb(145, 145, 152);
-      letter-spacing: 0.5px;
-      padding-top: 4px;
-    }
-
-    .education-degree {
-      font-family: "Titillium Web", sans-serif;
-      font-size: 14px;
-      font-weight: 200;
-      letter-spacing: 2px;
-      color: rgb(220, 220, 226);
-      margin-bottom: 5px;
-    }
-
-    .education-school {
-      font-family: Inter, sans-serif;
-      font-size: 13px;
-      font-weight: 200;
-      color: rgb(170, 170, 178);
-    }
-
-    /* ─────────────────────────────────────────────────────────
-       Section 7 — Interests
-    ───────────────────────────────────────────────────────── */
-    .section-interests {
-      padding: 60px 0;
-    }
-
-    .interests-grid {
-      display: flex;
-      gap: 48px;
-    }
-
-    .interest-item {
-      flex: 1;
-    }
-
-    .interest-title {
-      font-family: "Titillium Web", sans-serif;
-      font-size: 12px;
-      font-weight: 200;
-      letter-spacing: 3px;
-      color: rgb(235, 235, 240);
-      text-transform: uppercase;
-      margin-bottom: 10px;
-    }
-
-    .interest-desc {
-      font-family: Inter, sans-serif;
-      font-size: 14px;
-      font-weight: 200;
-      color: rgb(175, 175, 182);
-      line-height: 1.75;
-    }
-
-    /* ─────────────────────────────────────────────────────────
-       Section 8 — Footer
-    ───────────────────────────────────────────────────────── */
-    .section-footer {
-      display: flex;
-      align-items: center;
-      padding: 40px 0;
-    }
-
-    .footer-text {
-      flex: 1;
-      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-      font-size: 11.2px;
-      font-weight: 700;
-      letter-spacing: 2.24px;
-      color: rgba(160, 200, 255, 0.80);
-      line-height: 17.92px;
-    }
-
-    .social-links {
-      display: flex;
-      align-items: center;
-      gap: 18px;
-    }
-
-    .social-link {
+    .btn-sticky-secondary {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      color: rgb(19, 104, 255);
-      font-size: 18px;
+      height: 34px;
+      padding: 0 16px;
+      border: 1px solid rgba(130, 225, 255, 0.55);
+      color: var(--accent);
+      background: transparent;
+      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 2px;
+      text-transform: uppercase;
       text-decoration: none;
-      opacity: 0.9;
-      transition: opacity 0.2s ease;
+      transition: background 0.2s ease, border-color 0.2s ease;
+      white-space: nowrap;
     }
 
-    .social-link:hover {
-      opacity: 0.6;
-    }
-
-    .social-link:active {
-      opacity: 0.4;
-    }
-
-    .social-link .fa-github {
-      font-size: 20px;
+    .btn-sticky-secondary:hover {
+      background: rgba(130, 225, 255, 0.08);
+      border-color: var(--accent);
     }
 
     /* ─────────────────────────────────────────────────────────
-       Projects rebound — identical to index.html grid
+       Titles
     ───────────────────────────────────────────────────────── */
-    .section-projects-rebound {
+    h1,
+    .hero-tagline,
+    h2,
+    h3 {
+      font-family: "Titillium Web", sans-serif;
+      color: var(--title);
+      text-wrap: balance;
+    }
+
+    h1 {
+      font-size: 38px;
+      font-weight: 200;
+      letter-spacing: 5px;
+      line-height: 1.2;
+      text-transform: uppercase;
+    }
+
+    .hero-tagline {
+      font-size: 26px;
+      font-weight: 400;
+      line-height: 1.3;
+      margin: 6px 0 14px;
+    }
+
+    h2 {
+      font-size: 19px;
+      font-weight: 400;
+      letter-spacing: 3px;
+      line-height: 1.4;
+      text-transform: uppercase;
+      margin-bottom: 26px;
+    }
+
+    h3 {
+      font-size: 24px;
+      font-weight: 400;
+      line-height: 1.2;
+    }
+
+    /* ─────────────────────────────────────────────────────────
+       Header — who, what, where
+    ───────────────────────────────────────────────────────── */
+    .hero {
+      padding: 36px 0 34px;
+    }
+
+    .hero__intro {
+      display: grid;
+      grid-template-columns: minmax(0, 620px) minmax(0, 1fr);
+      gap: 70px;
+      align-items: start;
+    }
+
+    .hero__intro p:last-child {
+      font-size: 17px;
+      line-height: 1.6;
+    }
+
+    .facts {
+      display: grid;
+      gap: 10px;
+      font-size: 15px;
+      line-height: 1.5;
+      padding-top: 10px;
+    }
+
+    .facts div {
+      display: grid;
+      grid-template-columns: 92px minmax(0, 1fr);
+      gap: 12px;
+    }
+
+    .facts .link {
+      white-space: normal;
+      overflow-wrap: anywhere;
+    }
+
+    .facts dt,
+    .skills dt {
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    /* ─────────────────────────────────────────────────────────
+       Links in the text
+    ───────────────────────────────────────────────────────── */
+    .link {
+      color: var(--accent);
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 4px;
+      white-space: nowrap;
+    }
+
+    .link:hover {
+      text-decoration-thickness: 2px;
+    }
+
+    /* ─────────────────────────────────────────────────────────
+       Jobs
+    ───────────────────────────────────────────────────────── */
+    /* between two jobs: a line under the text column only, the full width is kept for the sections */
+    .job + .job {
+      position: relative;
+      margin-top: 28px;
+      padding-top: 28px;
+    }
+
+    .job + .job::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: calc(var(--col-title) + var(--gap));
+      right: 0;
+      border-top: 1px solid rgba(165, 165, 165, 0.3);
+    }
+
+    .role {
+      font-weight: 500;
+      color: var(--accent);
+      margin-top: 6px;
+    }
+
+    .when {
+      color: var(--title);
+      margin-top: 2px;
+    }
+
+    .note {
+      font-size: 15px;
+      line-height: 1.45;
+      color: var(--quiet);
+      margin-top: 2px;
+    }
+
+    .points {
+      display: grid;
+      gap: 11px;
+      padding-top: 3px;
+    }
+
+    .points b,
+    .degree b {
+      font-weight: 500;
+      color: var(--title);
+    }
+
+    .quote {
+      margin-top: 18px;
+      padding-left: 18px;
+      border-left: 2px solid rgba(130, 225, 255, 0.55);
+      color: var(--quiet);
+    }
+
+    .quote q {
+      color: var(--title);
+      font-size: 17px;
+    }
+
+    .quote cite {
+      font-style: normal;
+    }
+
+    /* ─────────────────────────────────────────────────────────
+       Skills, education, interests
+    ───────────────────────────────────────────────────────── */
+    .skills {
+      display: grid;
+      gap: 12px;
+    }
+
+    .skills div {
+      display: grid;
+      grid-template-columns: var(--col-title) minmax(0, var(--col-text));
+      gap: var(--gap);
+    }
+
+    .degree + .degree {
+      margin-top: 22px;
+    }
+
+    .interests {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 48px;
+    }
+
+    .interests dt {
+      font-weight: 500;
+      color: var(--title);
+      margin-bottom: 4px;
+    }
+
+    /* ─────────────────────────────────────────────────────────
+       Projects — same grid as on the other pages
+    ───────────────────────────────────────────────────────── */
+    .section-projects {
       padding-top: 60px;
+    }
+
+    .section-label {
+      font-family: "Titillium Web", sans-serif;
+      font-size: 11px;
+      font-weight: 200;
+      letter-spacing: 5px;
+      line-height: 1.7;
+      color: var(--accent);
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 20px;
     }
 
     .projects-grid {
@@ -660,118 +467,110 @@
     }
 
     /* ─────────────────────────────────────────────────────────
-       Responsive — tablet (≤ 768px)
+       Footer
     ───────────────────────────────────────────────────────── */
-    @media (max-width: 768px) {
-      .site-title {
-        font-size: 36px;
-        letter-spacing: 10px;
-        margin-right: -10px;
-        line-height: 52px;
-      }
+    .section-footer {
+      display: flex;
+      align-items: center;
+      padding: 40px 0;
+    }
 
-      .header-title-row hr {
-        width: 180px;
-      }
+    .footer-text {
+      flex: 1;
+      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      font-size: 11.2px;
+      font-weight: 700;
+      letter-spacing: 2.24px;
+      color: rgba(160, 200, 255, 0.80);
+      line-height: 17.92px;
+    }
 
-      .section-profile-row {
-        flex-direction: column;
-        gap: 40px;
-      }
+    .social-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
 
-      .skills-grid {
-        flex-direction: column;
-      }
+    .social-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: rgb(19, 104, 255);
+      font-size: 18px;
+      text-decoration: none;
+      opacity: 0.9;
+      transition: opacity 0.2s ease;
+    }
 
-      .experience-entry,
-      .education-entry,
-      .tools-row {
-        grid-template-columns: 1fr;
-        gap: 10px 0;
-      }
+    .social-link:hover {
+      opacity: 0.6;
+    }
 
-      .experience-meta {
-        display: flex;
-        gap: 16px;
-        align-items: baseline;
-        flex-wrap: wrap;
-      }
+    .social-link:active {
+      opacity: 0.4;
+    }
 
-      .experience-company {
-        margin-bottom: 0;
-      }
-
-      .interests-grid {
-        flex-wrap: wrap;
-        gap: 32px;
-      }
-
-      .interest-item {
-        flex: 0 0 calc(50% - 16px);
-      }
-
-      .projects-grid {
-        flex-wrap: wrap;
-        justify-content: center;
-      }
-
-      .project-card {
-        flex: 0 0 50%;
-      }
+    .social-link .fa-github {
+      font-size: 20px;
     }
 
     /* ─────────────────────────────────────────────────────────
-       Responsive — mobile (≤ 480px)
+       Responsive — tablet (≤ 900px): titles above their text
     ───────────────────────────────────────────────────────── */
-    @media (max-width: 480px) {
-      .container {
-        padding: 0 16px;
+    @media (max-width: 900px) {
+      .row,
+      .skills div {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
       }
 
-      .site-title {
-        font-size: 22px;
-        letter-spacing: 5px;
-        margin-right: -5px;
-        line-height: 36px;
+      /* one column: the line becomes a short mark above the employer */
+      .job + .job::before {
+        left: 0;
+        right: auto;
+        width: 56px;
+        border-top-color: rgba(130, 225, 255, 0.45);
       }
 
-      .header-title-row hr {
-        width: 100px;
+      .skills {
+        gap: 18px;
       }
 
-      .identity-block {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 8px;
-        padding-top: 24px;
+      .skills div {
+        gap: 2px;
       }
 
-      .identity-item {
-        padding: 0;
-        border-left: none !important;
+      .hero__intro {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 22px;
       }
 
-      .tools-row {
-        flex-direction: column;
-        gap: 10px;
+      .interests {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 20px;
       }
 
-      .tools-category {
-        min-width: auto;
-      }
+      .projects-grid { flex-wrap: wrap; justify-content: center; }
+      .project-card  { flex: 0 0 50%; }
+    }
 
-      .interests-grid {
-        flex-direction: column;
-        gap: 28px;
-      }
+    /* ─────────────────────────────────────────────────────────
+       Responsive — mobile (≤ 600px)
+    ───────────────────────────────────────────────────────── */
+    @media (max-width: 600px) {
+      .sticky-header__inner { padding: 0 16px; }
+      .container { padding: 54px 16px 0; }
+      .section   { padding: 34px 0 40px; }
+      .hero      { padding: 24px 0 28px; }
 
-      .interest-item {
-        flex: none;
-      }
+      h1            { font-size: 25px; letter-spacing: 3px; }
+      .hero-tagline { font-size: 21px; margin: 4px 0 12px; }
+      h2            { font-size: 17px; letter-spacing: 2px; margin-bottom: 20px; }
+      h3            { font-size: 22px; }
 
-      .project-figure {
-        height: 180px;
-      }
+      .hero__intro p:last-child { font-size: 16px; }
+
+      .project-figure { height: 180px; }
 
       .section-footer {
         flex-direction: column;
@@ -779,6 +578,11 @@
         gap: 20px;
         padding: 30px 0;
       }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .page-bg { animation: none; }
+      * { transition: none !important; }
     }
   </style>
   <script type="application/ld+json">
@@ -793,330 +597,227 @@
   </script>
 </head>
 <body>
+  <div class="page-bg" aria-hidden="true"></div>
+
+  <!-- ── Sticky header ── -->
+  <header class="sticky-header">
+    <div class="sticky-header__inner">
+      <a href="./" class="site-name"><span aria-hidden="true">← </span>Portfolio</a>
+      <nav aria-label="Page actions">
+        <a href="assets/files/pierre-grambert-resume.pdf" class="btn-sticky-secondary" download="Pierre-Grambert-Resume.pdf" type="application/pdf">Download PDF</a>
+      </nav>
+    </div>
+  </header>
+
   <div class="container">
 
-    <!-- ── Section 1 : Header ── -->
-    <section class="section-header">
+    <main>
 
-      <div class="header-title-row">
-        <a href="./" class="site-name">← Pierre Grambert</a>
-        <h1 class="site-title">Resume</h1>
-        <hr>
+      <!-- ── Who, what, where ── -->
+      <div class="hero">
+        <div class="hero__intro">
+          <div>
+            <h1>Pierre Grambert</h1>
+            <p class="hero-tagline">Senior Product Designer (UX/UI)</p>
+            <p>I specialize in products whose users are experts: geomaticians, public servants, field operators. I turn complex data and tools into interfaces they can act on. Digital design since 2013, UX/UI since 2017.</p>
+          </div>
+          <dl class="facts">
+            <div><dt>Based in</dt><dd>Grenoble, France</dd></div>
+            <div><dt>Languages</dt><dd>French and English, fluent</dd></div>
+            <div><dt>LinkedIn</dt><dd><a class="link" href="https://www.linkedin.com/in/pierregrambert/" target="_blank" rel="noopener noreferrer">linkedin.com/in/pierregrambert</a></dd></div>
+          </dl>
+        </div>
       </div>
 
-      <div class="identity-block">
-        <span class="identity-item">Grenoble, France</span>
-        <span class="identity-item">Fluent in French &amp; English</span>
-        <span class="identity-item">10+ years of experience</span>
-        <span class="identity-item">
-          <a href="assets/files/pierre-grambert-resume.pdf" class="btn-download" download="Pierre-Grambert-Resume.pdf" type="application/pdf">
-            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <path d="M2 10h8M6 2v6M3 5l3 3 3-3" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-            Download PDF
-          </a>
-        </span>
-      </div>
+      <hr class="section-divider">
 
-    </section>
-
-    <!-- ── Section 2 : Profile ── -->
-    <hr class="section-divider">
-    <section class="section-statement">
-      <p class="section-label">Profile</p>
-      <div class="statement-text">
-        <p class="statement-lead">UX/Product Designer working at the intersection of design, data, and technical complexity.</p>
-        <p class="statement-body">I specialize in products where the users are experts — geomaticians, public servants,
-field operators — and where a poor interface has real operational consequences.
-My work spans geospatial tools, design systems, and data-driven platforms,
-primarily for open-source ecosystems and public institutions.</p>
-      </div>
-    </section>
-
-    <!-- ── Section 3 : Core Skills ── -->
-    <hr class="section-divider">
-    <section class="section-skills">
-      <p class="section-label">Core Skills</p>
-      <div class="skills-grid">
-
-        <div class="skill-card">
-          <h2 class="skill-card-title">UX Research &amp; Strategy</h2>
-          <ul class="skill-list">
-            <li>User interviews with technical and non-technical stakeholders</li>
-            <li>Stakeholder workshops &amp; co-design sessions</li>
-            <li>User journeys, task flows &amp; information architecture</li>
-            <li>Usability testing on complex domain interfaces</li>
-          </ul>
-        </div>
-
-        <div class="skill-card">
-          <h2 class="skill-card-title">Product &amp; Interaction Design</h2>
-          <ul class="skill-list">
-            <li>Wireframing &amp; high-fidelity prototyping (Figma)</li>
-            <li>Design system design &amp; contribution (Storybook, tokens, component libraries)</li>
-            <li>Vibe coding — AI-assisted front-end prototyping (Claude)</li>
-            <li>Cross-functional collaboration with engineering teams (GitHub workflows)</li>
-          </ul>
-        </div>
-
-        <div class="skill-card">
-          <h2 class="skill-card-title">Complex Interface Specialization</h2>
-          <ul class="skill-list">
-            <li>Geospatial data interfaces &amp; mapping tools (QGIS plugin ecosystem, GeoNetwork)</li>
-            <li>Data-heavy dashboards &amp; decision-support tools</li>
-            <li>Open-source product design (community governance, contribution loops)</li>
-            <li>Accessibility &amp; RGAA compliance for public-sector products</li>
-          </ul>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ── Section 4 : Tools & Stack ── -->
-    <hr class="section-divider">
-    <section class="section-tools">
-      <p class="section-label">Tools &amp; Stack</p>
-      <div class="tools-grid">
-        <div class="tools-row">
-          <span class="tools-category">Design &amp; Prototyping</span>
-          <div class="tools-tags">
-            <span class="tools-tag">Figma</span>
-            <span class="tools-tag">FigJam</span>
-            <span class="tools-tag">Figma Make</span>
-            <span class="tools-tag">Claude Design</span>
+      <!-- ── Experience ── -->
+      <section class="section" aria-labelledby="experience">
+        <h2 id="experience">Experience</h2>
+        <article class="row job">
+          <div>
+            <h3>Camptocamp</h3>
+            <p class="role">Senior UX/UI Designer</p>
+            <p class="when">2024 – present</p>
+            <p class="note">Open-source company<br>Geospatial team</p>
           </div>
-        </div>
-        <div class="tools-row">
-          <span class="tools-category">Design Systems</span>
-          <div class="tools-tags">
-            <span class="tools-tag">Storybook</span>
-            <span class="tools-tag">Design tokens</span>
-            <span class="tools-tag">Component libraries</span>
-          </div>
-        </div>
-        <div class="tools-row">
-          <span class="tools-category">Development &amp; Collab</span>
-          <div class="tools-tags">
-            <span class="tools-tag">GitHub</span>
-            <span class="tools-tag">AI-assisted front-end (Claude)</span>
-          </div>
-        </div>
-        <div class="tools-row">
-          <span class="tools-category">Geospatial Context</span>
-          <div class="tools-tags">
-            <span class="tools-tag">GeoNetwork</span>
-            <span class="tools-tag">geOrchestra</span>
-            <span class="tools-tag">QGIS plugin ecosystem</span>
-          </div>
-        </div>
-        <div class="tools-row">
-          <span class="tools-category">Accessibility</span>
-          <div class="tools-tags">
-            <span class="tools-tag">RGAA</span>
-            <span class="tools-tag">WCAG</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ── Section 5 : Professional Experience ── -->
-    <hr class="section-divider">
-    <section class="section-experience">
-      <p class="section-label">Professional Experience</p>
-      <div class="experience-list">
-
-        <div class="experience-entry">
-          <div class="experience-meta">
-            <p class="experience-company">Camptocamp</p>
-            <p class="experience-role">UX/Product Designer</p>
-            <p class="experience-period">2024 – present</p>
-          </div>
-          <div class="experience-content">
-            <p>Leading UX/product design for geospatial data tools used by French public institutions
-and national bodies including the IGN.</p>
-            <ul>
-              <li>Redesigned GeoNetwork's data catalog interface and ingestion workflow as part of the geOrchestra open-source ecosystem</li>
-              <li>Built a design system (Storybook-based) to standardize contributions across a distributed community of developers and institutions</li>
-              <li>Designed QGIS plugin interfaces for field operators and GIS specialists</li>
-              <li>Ensured RGAA accessibility compliance across public-sector deliverables</li>
-              <li>Worked within an open-source governance model: every design decision passes both client validation and community review</li>
+          <div>
+            <ul class="points">
+              <li><b>geOrchestra, lead designer.</b> Open-source data catalogue in production at IGN, the French mapping agency, and in several regions. I redesigned its publishing workflow and built the design system its contributors share. <a class="link" href="georchestra/" aria-label="See the case study: geOrchestra">See the case study</a></li>
+              <li><b>Mercator Ocean, UX lead.</b> UX and UI of five applications for the Copernicus Marine Service, four web and one mobile, with one design system. <a class="link" href="mercator-ocean/" aria-label="See the case study: Mercator Ocean">See the case study</a></li>
+              <li><b>ASP, the French public payment agency.</b> Online payment service, and land-parcel tool for farm subsidies. Designed with the French State design system (DSFR), tested with users.</li>
+              <li><b>Other clients.</b> AI chatbot for Swisstopo, citizen-science platform for INRAE, heatwave refuge map for Lille metropolis, 3D viewer scoping for Historic Environment Scotland, QGIS plugins.</li>
             </ul>
           </div>
-        </div>
-
-        <div class="experience-entry">
-          <div class="experience-meta">
-            <p class="experience-company">Saprea</p>
-            <p class="experience-role">UX/Product Designer</p>
-            <p class="experience-period">2022 – 2023</p>
-          </div>
-          <div class="experience-content">
-            <p>Lead designer for the digital products of an international non-profit organization.
-Designed and improved digital platforms within a multidisciplinary creative team,
-balancing mission-critical UX with content and brand consistency.</p>
-            <a href="https://drive.google.com/drive/folders/1zdl2DAeREir10FetMOIOVupSKhRvRpci?usp=sharing" class="btn-recommendation" target="_blank" rel="noopener noreferrer">
-              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M2 10h8M6 2v6M3 5l3-3 3 3" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-              View recommendation — Saprea managers
-            </a>
-          </div>
-        </div>
-
-        <div class="experience-entry">
-          <div class="experience-meta">
-            <p class="experience-company">Kairn Design Studio</p>
-            <p class="experience-role">UX Designer</p>
-            <p class="experience-period">2018 – present (freelance)</p>
-          </div>
-          <div class="experience-content">
-            <p>UX/UI design for embedded systems on industrial climbing equipment.
-Also supported the studio's digital presence: website design and development
-(Squarespace), SEO, and community management.</p>
-            <a href="https://drive.google.com/file/d/1pvJCQ8jCVli4g7TcU31-UmXmkSSB4c0T/view?usp=drive_link" class="btn-recommendation" target="_blank" rel="noopener noreferrer">
-              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M2 10h8M6 2v6M3 5l3-3 3 3" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-              View recommendation — Kairn managers
-            </a>
-          </div>
-        </div>
-
-        <div class="experience-entry">
-          <div class="experience-meta">
-            <p class="experience-company">Capgemini</p>
-            <p class="experience-role">UX Designer</p>
-            <p class="experience-period">2017 – 2021</p>
-          </div>
-          <div class="experience-content">
-            <p>Designed applications across AR/VR, web, and mobile for large industrial clients.
-Full design process involvement: ideation workshops, wireframes, live design sessions,
-and cross-functional collaboration with engineering teams.</p>
-          </div>
-        </div>
-
-        <div class="experience-entry">
-          <div class="experience-meta">
-            <p class="experience-company">La Haute Société</p>
-            <p class="experience-role">Web &amp; Motion Designer</p>
-            <p class="experience-period">2013 – 2017</p>
-          </div>
-          <div class="experience-content">
-            <p>Website design under art direction, plus full ownership of video and motion projects
-(motion design, video clips). First experience with end-to-end creative production.</p>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ── Section 6 : Education ── -->
-    <hr class="section-divider">
-    <section class="section-education">
-      <p class="section-label">Education</p>
-      <div class="education-list">
-
-        <div class="education-entry">
-          <p class="education-year">2014</p>
+        </article>
+        <article class="row job">
           <div>
-            <p class="education-degree">Master's Degree in Interactive Design</p>
-            <p class="education-school">Villefontaine Design College</p>
+            <h3>Kairn Design Studio</h3>
+            <p class="role">UX/UI Designer</p>
+            <p class="when">2018 – present</p>
+            <p class="note">Freelance, in parallel</p>
           </div>
-        </div>
-
-        <div class="education-entry">
-          <p class="education-year">2012</p>
           <div>
-            <p class="education-degree">Bachelor's Degree in Graphic Design</p>
-            <p class="education-school">Villefontaine Design College</p>
+            <ul class="points">
+              <li><b>Aventon e-bikes, shipped.</b> Interface of two displays: a small touchscreen on the frame, and a handlebar dashboard operated with remotes. <a class="link" href="kairn/" aria-label="See the case study: Kairn">See the case study</a></li>
+              <li><b>Avalanche transceiver, in progress.</b> Search interface of a networked device.</li>
+              <li><b>Earlier work.</b> Interfaces for industrial climbing equipment, website of the studio. <a class="link" href="https://drive.google.com/file/d/1pvJCQ8jCVli4g7TcU31-UmXmkSSB4c0T/view?usp=drive_link" target="_blank" rel="noopener noreferrer">Read the letter (in French)</a></li>
+            </ul>
           </div>
-        </div>
-
-        <div class="education-entry">
-          <p class="education-year">2009</p>
+        </article>
+        <article class="row job">
           <div>
-            <p class="education-degree">High School Diploma in Science &amp; Biology</p>
-            <p class="education-school">Ambérieu-en-Bugey</p>
+            <h3>Saprea</h3>
+            <p class="role">Lead UX/UI Designer</p>
+            <p class="when">2022 – 2023</p>
+            <p class="note">Full-time, remote<br>US non-profit, Utah</p>
           </div>
+          <div>
+            <ul class="points">
+              <li><b>Two websites on one structure.</b> A rebrand had merged three platforms into two. I led the UX/UI of both sites, and they still run on that structure. <a class="link" href="saprea/" aria-label="See the case study: Saprea">See the case study</a></li>
+              <li><b>Design system and mentoring.</b> I set the brand’s digital rules and mentored junior designers.</li>
+            </ul>
+            <blockquote class="quote">
+              <p><q>Would hire him again without question.</q> <cite>Creative Manager, Saprea.</cite> <a class="link" href="https://drive.google.com/drive/folders/1zdl2DAeREir10FetMOIOVupSKhRvRpci?usp=sharing" target="_blank" rel="noopener noreferrer">Read the letters</a></p>
+            </blockquote>
+          </div>
+        </article>
+        <article class="row job">
+          <div>
+            <h3>Capgemini</h3>
+            <p class="role">UX/UI Designer</p>
+            <p class="when">2017 – 2021</p>
+          </div>
+          <div>
+            <ul class="points">
+              <li><b>BRGM, the French geological survey.</b> Websites of InfoTerre, its geoscience data portal, and of its mining-safety department.</li>
+              <li><b>Axxès, toll operator for trucks.</b> Client portal for vehicles, toll badges and invoices.</li>
+              <li><b>Ministries, Airbus, Schneider Electric.</b> Web, mobile and exploratory AR/VR applications.</li>
+            </ul>
+          </div>
+        </article>
+        <article class="row job">
+          <div>
+            <h3>La Haute Société</h3>
+            <p class="role">Web / Motion Designer</p>
+            <p class="when">2013 – 2017</p>
+          </div>
+          <div>
+            <ul class="points">
+              <li>Websites for ESRF (European synchrotron), Petzl, SFR and ARaymond, under art direction. Motion design and video projects, from start to finish.</li>
+            </ul>
+          </div>
+        </article>
+      </section>
+
+      <hr class="section-divider">
+
+      <!-- ── Personal project ── -->
+      <section class="section" aria-labelledby="personal">
+        <h2 id="personal">Personal project</h2>
+        <article class="row job">
+          <div>
+            <h3>Bivouac</h3>
+            <p class="role">Design and development</p>
+            <p class="when">2025 – 2026</p>
+          </div>
+          <p>Map of bivouac rules in the French mountains, designed and built alone with AI-assisted development. First version online, code audited externally. <a class="link" href="bivouac/" aria-label="See the case study: Bivouac">See the case study</a></p>
+        </article>
+      </section>
+
+      <hr class="section-divider">
+
+      <!-- ── Skills ── -->
+      <section class="section" aria-labelledby="skills">
+        <h2 id="skills">Skills</h2>
+        <dl class="skills">
+          <div><dt>Research</dt><dd>Interviews, co-design workshops, usability tests</dd></div>
+          <div><dt>Design</dt><dd>Information architecture, wireframes, Figma</dd></div>
+          <div><dt>Design systems</dt><dd>Tokens, Storybook, DSFR (French State), Oblique (Swiss State)</dd></div>
+          <div><dt>Front end</dt><dd>AI-assisted prototypes with Claude Code, GitHub</dd></div>
+          <div><dt>Accessibility</dt><dd>RGAA and WCAG, from the first wireframe</dd></div>
+          <div><dt>Method</dt><dd>Scrum, certified Professional Scrum Master I</dd></div>
+        </dl>
+      </section>
+
+      <hr class="section-divider">
+
+      <!-- ── Education ── -->
+      <section class="section" aria-labelledby="education">
+        <h2 id="education">Education</h2>
+        <div class="row degree">
+          <p class="when">2014</p>
+          <p><b><span lang="fr">DSAA Design interactif</span></b><br>Postgraduate diploma, master’s level<br><span lang="fr">Pôle supérieur de design, Villefontaine</span></p>
         </div>
-
-      </div>
-    </section>
-
-    <!-- ── Section 7 : Interests ── -->
-    <hr class="section-divider">
-    <section class="section-interests">
-      <p class="section-label">Interests</p>
-      <div class="interests-grid">
-
-        <div class="interest-item">
-          <p class="interest-title">Mountains &amp; Outdoors</p>
-          <p class="interest-desc">Hiking, skiing, mountaineering, running. Any excuse for a road trip with a good elevation profile.</p>
+        <div class="row degree">
+          <p class="when">2012</p>
+          <p><b><span lang="fr">BTS Communication visuelle, option multimédia</span></b><br>Two-year higher-education diploma<br><span lang="fr">Pôle supérieur de design, Villefontaine</span></p>
         </div>
+      </section>
 
-        <div class="interest-item">
-          <p class="interest-title">Cooking &amp; Pastry</p>
-          <p class="interest-desc">Living the French cliché with conviction.</p>
+      <hr class="section-divider">
+
+      <!-- ── Interests ── -->
+      <section class="section" aria-labelledby="interests">
+        <h2 id="interests">Interests</h2>
+        <dl class="interests">
+          <div><dt>Mountains &amp; outdoors</dt><dd>Hiking, skiing, mountaineering, running. Any excuse for a road trip with a good elevation profile.</dd></div>
+          <div><dt>Cooking &amp; pastry</dt><dd>Living the French cliché with conviction.</dd></div>
+          <div><dt>Photography</dt><dd>Canon in the bag whenever the terrain is worth it.</dd></div>
+        </dl>
+      </section>
+
+      <!-- ── Projects rebound ── -->
+      <hr class="section-divider">
+      <section class="section-projects">
+        <h2 class="section-label">Projects</h2>
+        <div class="projects-grid">
+
+          <a class="project-card" href="bivouac/">
+            <figure class="project-figure">
+              <span class="project-blend">
+                <img src="assets/build/logos/BIVOUAC.png" alt="Bivouac case study">
+              </span>
+            </figure>
+          </a>
+
+          <a class="project-card" href="kairn/">
+            <figure class="project-figure">
+              <span class="project-blend">
+                <img src="assets/build/logos/KAIRN.png" alt="Kairn Design Studio case study">
+              </span>
+            </figure>
+          </a>
+
+          <a class="project-card" href="saprea/">
+            <figure class="project-figure">
+              <span class="project-blend">
+                <img src="assets/build/logos/SAPREA.png" alt="Saprea case study">
+              </span>
+            </figure>
+          </a>
+
+          <a class="project-card" href="georchestra/">
+            <figure class="project-figure">
+              <span class="project-blend">
+                <img src="assets/build/logos/GEORCHESTRA.png" alt="geOrchestra case study">
+              </span>
+            </figure>
+          </a>
+
+          <a class="project-card" href="mercator-ocean/">
+            <figure class="project-figure">
+              <span class="project-blend">
+                <img src="assets/build/logos/MERCATOR.png" alt="Mercator Ocean case study">
+              </span>
+            </figure>
+          </a>
+
         </div>
+      </section>
+    </main>
 
-        <div class="interest-item">
-          <p class="interest-title">Photography</p>
-          <p class="interest-desc">Canon in the bag whenever the terrain is worth it.</p>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ── Projects rebound ── -->
-    <hr class="section-divider">
-    <section class="section-projects-rebound">
-      <p class="section-label">Projects</p>
-      <div class="projects-grid">
-
-        <a class="project-card" href="bivouac/">
-          <figure class="project-figure">
-            <span class="project-blend">
-              <img src="assets/build/logos/BIVOUAC.png" alt="Bivouac case study">
-            </span>
-          </figure>
-        </a>
-
-        <a class="project-card" href="kairn/">
-          <figure class="project-figure">
-            <span class="project-blend">
-              <img src="assets/build/logos/KAIRN.png" alt="Kairn Design Studio case study">
-            </span>
-          </figure>
-        </a>
-
-        <a class="project-card" href="saprea/">
-          <figure class="project-figure">
-            <span class="project-blend">
-              <img src="assets/build/logos/SAPREA.png" alt="Saprea case study">
-            </span>
-          </figure>
-        </a>
-
-        <a class="project-card" href="georchestra/">
-          <figure class="project-figure">
-            <span class="project-blend">
-              <img src="assets/build/logos/GEORCHESTRA.png" alt="geOrchestra case study">
-            </span>
-          </figure>
-        </a>
-
-        <a class="project-card" href="mercator-ocean/">
-          <figure class="project-figure">
-            <span class="project-blend">
-              <img src="assets/build/logos/MERCATOR.png" alt="Mercator Ocean case study">
-            </span>
-          </figure>
-        </a>
-
-      </div>
-    </section>
-
-    <!-- ── Section 8 : Footer ── -->
+    <!-- ── Footer ── -->
     <hr class="section-divider">
     <footer class="section-footer">
       <p class="footer-text">© Pierre Grambert 2026 — Built with Claude Code, hosted on GitHub Pages</p>
@@ -1135,7 +836,6 @@ and cross-functional collaboration with engineering teams.</p>
         </a>
       </nav>
     </footer>
-
   </div>
 
   <script>

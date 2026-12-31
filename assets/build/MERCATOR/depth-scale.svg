@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 492" width="240" height="492" role="img" aria-labelledby="t d">
+<title id="t">One water column on two scales</title>
+<desc id="d">The same water column, from the surface to the seabed at 4,120 m, drawn twice, with a thin line for each depth level of the model. On an even scale the first 200 m take 5% of the height, and 26 of the 46 lines are squeezed into it. On the final scale the first 200 m take 55% of the height, 200 to 1,000 m take 25% and the rest 20%. A dotted line marks each change of scale, at 200 m and at 1,000 m.</desc>
+<style>text{font-family:Inter,"Helvetica Neue",Arial,sans-serif;fill:#D0D0D6}.h{font-size:14px;font-weight:600;fill:#EBEBF0;text-anchor:middle}.s{font-size:12px;text-anchor:middle}.n{font-size:12px;fill:#BEBEC6}</style>
+<text class="h" x="64" y="116">Even scale</text>
+<text class="s" x="64" y="135">first 200 m: 5%</text>
+<text class="h" x="171" y="116">Final scale</text>
+<text class="s" x="171" y="135">first 200 m: 55%</text>
+<path d="M77,159.1 L158,159.1 V302.2 L77,171.7 Z" fill="#82E1FF" opacity="0.26"/>
+<path d="M77,171.7 L158,302.2 V367.3 L77,222.2 Z" fill="#3E8FC4" opacity="0.18"/>
+<path d="M77,222.2 L158,367.3 V418.9 L77,418.9 Z" fill="#234E86" opacity="0.12"/>
+<rect x="51" y="159.1" width="26" height="12.6" fill="#82E1FF"/>
+<rect x="158" y="159.1" width="26" height="143.1" fill="#82E1FF"/>
+<rect x="51" y="171.7" width="26" height="50.4" fill="#3E8FC4"/>
+<rect x="158" y="302.2" width="26" height="65.1" fill="#3E8FC4"/>
+<rect x="51" y="222.2" width="26" height="196.7" fill="#234E86"/>
+<rect x="158" y="367.3" width="26" height="51.6" fill="#234E86"/>
+<path d="M51,159.15 h26 M158,159.67 h26 M51,159.20 h26 M158,160.24 h26 M51,159.30 h26 M158,161.39 h26 M51,159.35 h26 M158,161.96 h26 M51,159.45 h26 M158,163.11 h26 M51,159.50 h26 M158,163.68 h26 M51,159.60 h26 M158,164.82 h26 M51,159.71 h26 M158,165.97 h26 M51,159.86 h26 M158,167.76 h26 M51,159.96 h26 M158,168.90 h26 M51,160.12 h26 M158,170.62 h26 M51,160.26 h26 M158,172.27 h26 M51,160.46 h26 M158,174.55 h26 M51,160.71 h26 M158,177.42 h26 M51,160.97 h26 M158,180.28 h26 M51,161.28 h26 M158,183.78 h26 M51,161.68 h26 M158,188.36 h26 M51,162.08 h26 M158,192.94 h26 M51,162.64 h26 M158,199.24 h26 M51,163.24 h26 M158,206.11 h26 M51,164.01 h26 M158,214.77 h26 M51,164.91 h26 M158,225.07 h26 M51,166.02 h26 M158,237.66 h26 M51,167.34 h26 M158,252.62 h26 M51,168.96 h26 M158,271.00 h26 M51,170.83 h26 M158,292.18 h26 M51,173.16 h26 M158,304.06 h26 M51,175.89 h26 M158,307.59 h26 M51,179.18 h26 M158,311.83 h26 M51,183.06 h26 M158,316.84 h26 M51,187.72 h26 M158,322.85 h26 M51,193.22 h26 M158,329.96 h26 M51,199.69 h26 M158,338.31 h26 M51,207.23 h26 M158,348.03 h26 M51,216.02 h26 M158,359.38 h26 M51,226.12 h26 M158,368.34 h26 M51,237.65 h26 M158,371.36 h26 M51,250.62 h26 M158,374.77 h26 M51,265.40 h26 M158,378.64 h26 M51,281.62 h26 M158,382.89 h26 M51,299.45 h26 M158,387.57 h26 M51,318.91 h26 M158,392.67 h26 M51,339.81 h26 M158,398.16 h26 M51,362.15 h26 M158,404.02 h26 M51,385.93 h26 M158,410.25 h26 M51,410.79 h26 M158,416.77 h26" stroke="#0A0F1E" stroke-opacity=".55" stroke-width=".7" fill="none"/>
+<path d="M151,302.2 H191" stroke="#EBEBF0" stroke-width="1.4" stroke-dasharray="0 3.2" stroke-linecap="round"/>
+<path d="M151,367.3 H191" stroke="#EBEBF0" stroke-width="1.4" stroke-dasharray="0 3.2" stroke-linecap="round"/>
+<text class="n" x="46" y="159.1" text-anchor="end">0 m</text>
+<text class="n" x="46" y="180.7" text-anchor="end">200 m</text>
+<text class="n" x="46" y="226.2" text-anchor="end">1,000 m</text>
+<text class="n" x="46" y="422.9" text-anchor="end">4,120 m</text>
+<text class="n" x="190" y="163.1">0 m</text>
+<text class="n" x="194" y="306.2">200 m</text>
+<text class="n" x="194" y="371.3">1,000 m</text>
+<text class="n" x="190" y="422.9">4,120 m</text>
+</svg>

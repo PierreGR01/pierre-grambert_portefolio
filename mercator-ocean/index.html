@@ -337,9 +337,9 @@
       margin: 0;
     }
 
+    /* one rule for every picture and drawing: it starts on the left edge and fills the page */
     .row + figure,
-    .row + .figure-pair,
-    .figure-pair + figure {
+    figure + figure {
       margin-top: 36px;
     }
 
@@ -363,25 +363,32 @@
       text-wrap: balance;
     }
 
-    /* pieces of interface stand under the text that explains them, at three quarters of their
-       size on screen: their titles stay below the page's own */
-    .figure-pair {
+    /* two pieces of interface share a panel as wide as the page. They keep three quarters of
+       their size on screen, 600px for the two: their titles stay below the page's own */
+    .panel {
+      padding: 40px clamp(20px, 4vw, 40px);
+      /* dense enough to hide the particles, light enough to show the edges of the page */
+      background: rgba(32, 29, 52, 0.94);
+    }
+
+    .pair {
       display: grid;
       grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      gap: 40px;
+      gap: 32px clamp(20px, 100% - 600px, 100px);
       align-items: start;
-      width: min(100% - var(--col-title) - var(--gap), var(--col-text));
-      margin-left: auto;
+      max-width: 700px;
+      margin: 0 auto;
     }
 
     /* the drawing and the card share their scale: the dotted lines meet */
-    .figure-pair--depth {
+    .pair--depth {
       grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
     }
 
     /* pieces of interface keep the round corners they have on screen */
     .is-card {
       border-radius: 10px;
+      box-shadow: 0 0 0 1px rgba(235, 235, 240, 0.16);
     }
 
     /* the four timelines, one above the other */
@@ -390,6 +397,8 @@
       gap: 22px;
     }
 
+    /* the name of a piece, above it */
+    .pair p,
     .strips p {
       font-size: 14.5px;
       line-height: 1.4;
@@ -397,6 +406,11 @@
       margin: 0 0 8px;
     }
 
+    .pair p {
+      margin-bottom: 12px;
+    }
+
+    .pair b,
     .strips b {
       font-weight: 500;
       color: var(--title);
@@ -685,11 +699,6 @@
         max-width: var(--col-text);
       }
 
-      .figure-pair {
-        width: min(100%, var(--col-text));
-        margin-left: 0;
-      }
-
       .hero__intro {
         grid-template-columns: minmax(0, 1fr);
         gap: 28px;
@@ -719,14 +728,17 @@
       .decision             { padding-top: 36px; }
       .decision + .decision { margin-top: 52px; padding-top: 48px; }
 
-      .figure-pair {
+      .panel { padding: 24px 20px; }
+
+      .pair {
         grid-template-columns: minmax(0, 300px);
-        gap: 28px;
+        justify-content: center;
       }
 
       /* one above the other, the drawing no longer needs the card's height */
       .figure-drawing {
         max-width: 240px;
+        margin: 0 auto;
         aspect-ratio: 240 / 350;
         object-fit: cover;
         object-position: 0 70%;
@@ -852,16 +864,21 @@
                 <p class="cost"><b>Cost</b>A zone and a time take longer to read than a verdict.</p>
               </div>
             </div>
-            <div class="figure-pair">
-              <figure>
-                <img class="figure-image is-card" loading="lazy" decoding="async" src="../assets/build/MERCATOR/iceberg-first-version.webp" data-view="600" width="798" height="764" alt="First version of the card Risk on your route. In large type: Closes Thu 22:00 UTC. Under it, a scale with three steps, Free, Watch and Closed, where Closed is selected.">
-                <figcaption>First version, October&nbsp;2026: a verdict</figcaption>
-              </figure>
-              <figure>
-                <img class="figure-image is-card" loading="lazy" decoding="async" src="../assets/build/MERCATOR/iceberg-final-card.webp" data-view="600" width="798" height="764" alt="Final version of the same card: You would be in the 50 % zone, Friday 03:00 to 05:00 UTC. Under it, a table compares the planned route, 411 nautical miles and at least 50 %, with a detour of 5 more miles and 30 more minutes, under 10 %.">
-                <figcaption>Final design, December&nbsp;2026: a zone and a time</figcaption>
-              </figure>
-            </div>
+            <figure>
+              <div class="panel">
+                <div class="pair">
+                  <div>
+                    <p><b>First version</b> · October&nbsp;2026</p>
+                    <img class="figure-image is-card" loading="lazy" decoding="async" src="../assets/build/MERCATOR/iceberg-first-version.webp" data-view="600" width="798" height="764" alt="First version of the card Risk on your route. In large type: Closes Thu 22:00 UTC. Under it, a scale with three steps, Free, Watch and Closed, where Closed is selected.">
+                  </div>
+                  <div>
+                    <p><b>Final design</b> · December&nbsp;2026</p>
+                    <img class="figure-image is-card" loading="lazy" decoding="async" src="../assets/build/MERCATOR/iceberg-final-card.webp" data-view="600" width="798" height="764" alt="Final version of the same card: You would be in the 50 % zone, Friday 03:00 to 05:00 UTC. Under it, a table compares the planned route, 411 nautical miles and at least 50 %, with a detour of 5 more miles and 30 more minutes, under 10 %.">
+                  </div>
+                </div>
+              </div>
+              <figcaption>The same card, from a verdict to a zone and a time</figcaption>
+            </figure>
             <figure>
               <img class="figure-image" loading="lazy" decoding="async" src="../assets/build/MERCATOR/final-iceberg-navigation.webp" width="2400" height="1350" alt="Arctic Iceberg Navigation Risk, final design. A map between Iceland and Greenland shows the planned route from Reykjavík to Scoresby Sund, a second route around the risk zones, and the zones in yellow, orange and red where 10, 25 and 50 % of the simulations bring an iceberg close to the ship. The timeline takes the colour of the risk hour by hour.">
               <figcaption>Arctic Iceberg Navigation Risk, final design. The alert and the comparison of routes are kept for a second version</figcaption>
@@ -876,16 +893,15 @@
                 <p class="cost"><b>Cost</b>Below 1,000 m, a small movement of the handle covers hundreds of metres.</p>
               </div>
             </div>
-            <div class="figure-pair figure-pair--depth">
-              <figure>
-                <img class="figure-drawing" data-copy loading="lazy" decoding="async" src="../assets/build/MERCATOR/depth-scale.svg" width="240" height="492" alt="The same water column drawn twice, with a thin line for each depth level of the model. On an even scale, the first 200 m take 5% of the height and half of the lines are crushed together. On the final scale they take 55%, and dotted lines mark the changes at 200 m and 1,000 m.">
-                <figcaption>The same water column on both scales. Each line is a depth level</figcaption>
-              </figure>
-              <figure>
-                <img class="figure-image is-card" loading="lazy" decoding="async" src="../assets/build/MERCATOR/final-depth-card.webp" width="956" height="1308" alt="Final depth card of Virtual Ocean. The handle stands at 45 m and reads 14.2 °C. The temperature profile runs down to the seabed at 4,120 m, crossed by dotted lines at 200 m and 1,000 m.">
-                <figcaption>The final depth card, with the handle at 45 m</figcaption>
-              </figure>
-            </div>
+            <figure>
+              <div class="panel">
+                <div class="pair pair--depth">
+                  <img class="figure-drawing" data-copy loading="lazy" decoding="async" src="../assets/build/MERCATOR/depth-scale.svg" width="240" height="492" alt="The same water column drawn twice, with a thin line for each depth level of the model. On an even scale, the first 200 m take 5% of the height and half of the lines are crushed together. On the final scale they take 55%, and dotted lines mark the changes at 200 m and 1,000 m.">
+                  <img class="figure-image is-card" loading="lazy" decoding="async" src="../assets/build/MERCATOR/final-depth-card.webp" width="956" height="1308" alt="Final depth card of Virtual Ocean. The handle stands at 45 m and reads 14.2 °C. The temperature profile runs down to the seabed at 4,120 m, crossed by dotted lines at 200 m and 1,000 m.">
+                </div>
+              </div>
+              <figcaption>The same water column on both scales, one line per depth level, then the final depth card with the handle at 45 m</figcaption>
+            </figure>
           </div>
 
           <div class="decision">

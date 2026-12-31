@@ -39,6 +39,6 @@ Visual identity: animated WebGL blobs, electric blue `rgb(130, 225, 255)`, Inter
 
 ## About
 
-Pierre Grambert — UX/Product Designer specializing in geospatial data interfaces, open-source ecosystems, and design systems for public institutions. Based in Grenoble, France.
+Pierre Grambert — Senior Product Designer (UX/UI) specializing in geospatial data interfaces, open-source ecosystems, and design systems for public institutions. Based in Grenoble, France.
 
 [pierregrambert.fr](https://pierregrambert.fr) · [LinkedIn](https://www.linkedin.com/in/pierregrambert/) · [Malt](https://www.malt.fr/profile/pierregrambert)

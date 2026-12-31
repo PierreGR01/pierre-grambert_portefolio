@@ -37,9 +37,10 @@
 
    The script makes its own canvas, behind the content (inside .page-bg
    where the page has one). <script data-calm> dims it for reading pages,
-   and there the light under the copy falls out of focus: around the text
-   the grains melt into the haze of their own light, so it reads on a calm
-   ground while the margins keep the whole system.
+   and there the system gives way to the copy: around the text the lens
+   opens, so the grains swell, pale and melt into the haze of their own
+   light; their colours draw near the night's, their peaks are held back,
+   and everything goes slower. The margins keep their focus and colours.
    A small icon button, always at hand in the bottom right corner, turns the
    particles off and brings back the original CSS gradient; the choice is
    remembered from page to page, and while it is off nothing is even compiled.
@@ -152,6 +153,25 @@ ivec2 cellOf(vec3 p) {
   return ivec2(tileOf(c.z) + c.xy);
 }
 
+`;
+
+  /* Reading pages: how much a place on the screen belongs to the copy — 1 under a block of
+     text, 0 out of its reach. The blocks add up, so the gap between two paragraphs is
+     calmer than the edge of a lone one. */
+  var COPY = `
+uniform vec4  u_text[${MAX_TEXT}];  /* the copy in view, css px from the top left */
+uniform int   u_textN;
+uniform vec2  u_css;        /* the canvas, css px */
+uniform vec2  u_readReach;  /* how far it is felt, across and down, css px */
+float underCopy(vec2 p) {
+  float open = 1.0;
+  for (int i = 0; i < ${MAX_TEXT}; i++) {
+    if (i >= u_textN) break;
+    vec2 q = max(max(u_text[i].xy - p, p - u_text[i].zw), 0.0) / u_readReach;
+    open *= smoothstep(0.0, 1.0, length(q));
+  }
+  return 1.0 - open;
+}
 `;
 
   var FS_VERT = `#version 300 es
@@ -408,6 +428,8 @@ uniform float u_time;
 uniform float u_layer;      /* 0 sharp (full resolution) … 3 widest (1/8) */
 uniform float u_iri;        /* how much the cells shimmer */
 uniform float u_cloudK;     /* how fast the film thickens with the cloud */
+uniform float u_readCoc;    /* how wide the grains open under the copy, device px */
+` + COPY + `
 out vec3  v_col;
 out float v_soft;
 out float v_rim;
@@ -452,11 +474,15 @@ void main() {
 
   /* apparent size: the cell's own size in perspective, widened by the lens blur */
   float s0 = u_dpr * (0.7 + 2.6 * pow(P.w, 6.0)) * u_focus / max(D, 1.0);
-  float c = u_coc * abs(D - u_focus) / max(D, 1.0);
+  float lens = u_coc * abs(D - u_focus) / max(D, 1.0);
+  /* near the copy the lens opens: the grain swells and fades into its own haze */
+  gl_Position = u_projM * vp;
+  vec2 at = gl_Position.xy / max(gl_Position.w, 1e-3);
+  float calm = u_textN > 0 ? underCopy(vec2(0.5 + 0.5 * at.x, 0.5 - 0.5 * at.y) * u_css) : 0.0;
+  float c = length(vec2(lens, u_readCoc * calm));
   float lambda = clamp(log2(max(c, 1.0)) - 1.0, 0.0, 3.0);
   float w = 1.0 - abs(lambda - u_layer);
   if (D < 2.0 || w <= 0.0) { hide(); return; }
-  gl_Position = u_projM * vp;
   float scale = exp2(u_layer);
   float size = clamp(sqrt(s0 * s0 + c * c) / scale, 1.0, u_maxPoint);
   gl_PointSize = size;
@@ -488,10 +514,10 @@ void main() {
   /* the light of the cell (its apparent area) spreads over the disc, measured in screen px */
   float sf = size * scale;
   float spread = sf * sf * mix(1.15, 0.25, smoothstep(1.0, 2.5, size));
-  float outOfFocus = smoothstep(2.0, 16.0, c);
+  float outOfFocus = smoothstep(2.0, 16.0, lens) * (1.0 - calm);
   v_col = col * lum * fade * w * s0 * s0 / spread * (1.0 + u_bokeh * outOfFocus);
   v_soft = smoothstep(0.6, 2.0, c / max(s0, 1.0));
-  v_rim = smoothstep(10.0, 28.0, c) * pow(0.5 + 0.5 * sin(u_time * 0.35 + P.w * 61.0), 10.0);
+  v_rim = (1.0 - calm) * smoothstep(10.0, 28.0, lens) * pow(0.5 + 0.5 * sin(u_time * 0.35 + P.w * 61.0), 10.0);
 }`;
 
   var POINTS_FRAG = `#version 300 es
@@ -590,10 +616,8 @@ void main() {
 }`;
 
   /* Display, 4: everything soft at half resolution — the wider layers, the glow and the
-     sky (the system's light at its widest). On reading pages the light under the copy
-     falls out of focus: there the grains, the discs and their glow give way to the same
-     light blurred wider, the haze; how far it has gone goes out in alpha, for the grains
-     of the last pass */
+     sky (the system's light at its widest). How much a place belongs to the copy goes out
+     in alpha, for the last pass */
   var SOFT_FRAG = `#version 300 es
 precision highp float;
 precision highp sampler2D;
@@ -602,32 +626,16 @@ uniform sampler2D u_l2;
 uniform sampler2D u_l3;
 uniform sampler2D u_glow;
 uniform sampler2D u_sky;
-uniform sampler2D u_haze;
 uniform vec2  u_dst;
 uniform vec2  u_r2;
 uniform vec2  u_r3;
 uniform vec2  u_skyRes;
-uniform vec2  u_hazeRes;
 uniform float u_glowK;
 uniform float u_skyK;
 uniform float u_split;      /* the glow's colour split on its edges, texels */
-uniform vec4  u_text[${MAX_TEXT}];  /* the copy in view, css px from the top left */
-uniform int   u_textN;
-uniform vec2  u_css;        /* the canvas, css px */
-uniform float u_read;       /* how far the light under the copy falls out of focus */
-uniform float u_readReach;  /* over how many css px around it */
 out vec4 o;
-` + BICUBIC + `
+` + COPY + BICUBIC + `
 float lum(vec3 c) { return dot(c, vec3(0.3, 0.45, 0.25)); }
-float underCopy(vec2 p) {
-  float d = 1e10;
-  for (int i = 0; i < ${MAX_TEXT}; i++) {
-    if (i >= u_textN) break;
-    vec2 q = max(max(u_text[i].xy - p, p - u_text[i].zw), 0.0);
-    d = min(d, dot(q, q));
-  }
-  return 1.0 - smoothstep(0.0, u_readReach, sqrt(d));
-}
 void main() {
   vec2 uv = gl_FragCoord.xy / u_dst, e = 1.5 / u_dst;
   /* the clouds' edges split like the blobs': the channels slide apart along the slope */
@@ -636,10 +644,8 @@ void main() {
   vec2 off = g / (length(g) + 1e-4) * u_split * smoothstep(0.0, 0.02, length(g)) / u_dst;
   vec3 glow = vec3(texture(u_glow, uv + off).r, texture(u_glow, uv).g, texture(u_glow, uv - off).b);
   vec3 near = texture(u_l1, uv).rgb + bicubic(u_l2, uv, u_r2).rgb + bicubic(u_l3, uv, u_r3).rgb + glow * u_glowK;
-  float m = u_textN > 0 ? u_read * underCopy(vec2(uv.x, 1.0 - uv.y) * u_css) : 0.0;
-  /* the haze carries the light of every layer, the sharp grains' too */
-  vec3 haze = bicubic(u_haze, uv, u_hazeRes).rgb * (1.0 + u_glowK);
-  o = vec4(mix(near, haze, m) + bicubic(u_sky, uv, u_skyRes).rgb * u_skyK, m);
+  float calm = u_textN > 0 ? underCopy(vec2(uv.x, 1.0 - uv.y) * u_css) : 0.0;
+  o = vec4(near + bicubic(u_sky, uv, u_skyRes).rgb * u_skyK, calm);
 }`;
 
   /* Display, 5: the night, the soft light, the sharp grains (split a little by the lens
@@ -655,10 +661,14 @@ uniform float u_fringe;
 uniform float u_dpr;
 uniform vec4  u_veil;       /* header copy, device px */
 uniform vec4  u_veil2;      /* footer line */
-uniform float u_readDim;    /* how much the haze under the copy dims */
+uniform float u_readDim;    /* under the copy: how much the light dims, */
+uniform float u_readSat;    /* how much of its colour it keeps, */
+uniform float u_readKnee;   /* how hard its peaks are held back */
 out vec4 o;
 
 const vec3 NIGHT = vec3(0.030, 0.008, 0.052);
+const vec3 LUM = vec3(0.30, 0.45, 0.25);
+const vec3 QUIET = vec3(0.86, 0.74, 1.64);   /* the night's own indigo, as bright as white */
 
 float hash12(vec2 p) {
   vec3 p3 = fract(vec3(p.xyx) * 0.1031);
@@ -680,9 +690,13 @@ void main() {
                   texelFetch(u_l0, ivec2(fc), 0).g,
                   texture(u_l0, (fc - ca) / u_res).b);
   float veil = veilAt(u_veil, fc, 0.5, 150.0) * veilAt(u_veil2, fc, 0.45, 70.0);
-  /* under the copy of the reading pages the sharp grains are already in the haze */
   vec4 soft = texture(u_soft, uv);
-  vec3 light = (pts * (1.0 - soft.a) + soft.rgb) * u_amount * veil * (1.0 - u_readDim * soft.a);
+  vec3 light = pts + soft.rgb;
+  /* around the copy the colours draw near the night's and the peaks are held back: no grain
+     outshines a comma */
+  float calm = soft.a, y = dot(light, LUM);
+  light = mix(light, y * QUIET, calm * (1.0 - u_readSat));
+  light *= u_amount * veil * (1.0 - u_readDim * calm) / (1.0 + calm * u_readKnee * y);
   vec3 col = 1.0 - (1.0 - NIGHT) * exp(-light);
   col += (hash12(fc) - 0.5) / 255.0;
   o = vec4(col, 1.0);
@@ -716,14 +730,14 @@ void main() {
       diffuse: uniforms(P.diffuse, GRID.concat(['u_trail', 'u_occ', 'u_decay', 'u_diffuse', 'u_voids', 'u_frame'])),
       points: uniforms(P.points, GRID.concat(['u_pos', 'u_prev', 'u_vel', 'u_trail', 'u_aw', 'u_viewM', 'u_projM',
         'u_alpha', 'u_focus', 'u_coc', 'u_dpr', 'u_maxPoint', 'u_gain', 'u_densK', 'u_bokeh', 'u_time', 'u_layer',
-        'u_iri', 'u_cloudK'])),
+        'u_iri', 'u_cloudK', 'u_readCoc', 'u_text', 'u_textN', 'u_css', 'u_readReach'])),
       merge: uniforms(P.merge, ['u_l0', 'u_l1', 'u_l2', 'u_l3', 'u_dst']),
       down: uniforms(P.down, ['u_src', 'u_texel', 'u_dst']),
       up: uniforms(P.up, ['u_coarse', 'u_fine', 'u_texel', 'u_dst', 'u_keep']),
-      soft: uniforms(P.soft, ['u_l1', 'u_l2', 'u_l3', 'u_glow', 'u_sky', 'u_haze', 'u_dst', 'u_r2', 'u_r3', 'u_skyRes',
-        'u_hazeRes', 'u_glowK', 'u_skyK', 'u_split', 'u_text', 'u_textN', 'u_css', 'u_read', 'u_readReach']),
+      soft: uniforms(P.soft, ['u_l1', 'u_l2', 'u_l3', 'u_glow', 'u_sky', 'u_dst', 'u_r2', 'u_r3', 'u_skyRes',
+        'u_glowK', 'u_skyK', 'u_split', 'u_text', 'u_textN', 'u_css', 'u_readReach']),
       compose: uniforms(P.compose, ['u_l0', 'u_soft', 'u_res', 'u_amount', 'u_fringe', 'u_dpr', 'u_veil', 'u_veil2',
-        'u_readDim'])
+        'u_readDim', 'u_readSat', 'u_readKnee'])
     };
 
     vaoTri = gl.createVertexArray();
@@ -758,20 +772,27 @@ void main() {
     mode: 1, regime: 'drift', fill: 0.02, speed: 0.5, gravity: 0, amount: 1.5, sky: 3, glow: 1, dof: 1.25,
     well: 1.2, wellR: 28, bokeh: 0.6, gain: 0.9, densK: 0.25, food: 0.5, blockK: 1.5, voids: 0.06, drag: 0.02,
     gLod: 2, gReach: 6, warm: 0.3, cross: 0.45, gCross: 0.15, warmReach: 1.35, iri: 1, cloudK: 1.2, split: 6, fringe: 1.2,
-    read: 0, readDim: 0.35, readReach: 72, haze: 20,
+    /* the copy (reading pages): how wide the grains open under it (css px, 0: off), over how
+       far around it, how much the light dims, keeps its colour and holds back its peaks */
+    read: 0, readX: 84, readY: 140, readDim: 0.05, readSat: 0.6, readKnee: 1.5,
+    pace: 1, sway: 1,
     focusDrift: true, drift: true, parallax: true, sources: true, avoid: true, cursor: true, veil: true,
     paused: false
   };
 
-  /* reading pages: less light behind the text, a gentler cursor, and the light under the
-     copy out of focus */
-  if (calm) { state.amount *= 0.6; state.sky *= 0.75; state.well *= 0.6; state.read = 0.9; }
+  /* reading pages: less light behind the text, a gentler cursor, a slower system, and the
+     lens open around the copy */
+  if (calm) {
+    state.amount *= 0.6; state.sky *= 0.75; state.well *= 0.6;
+    state.read = 64; state.pace = 0.45; state.sway = 0.4;
+  }
 
   var NX = 0, NY = 0, NZ = 0, cols = 1, atlasW = 0, atlasH = 0, AH = 0, count = 0, levels = 1;
   var camD = 0, tanH = 0.6;
   var agA, agB, trailA, trailB, occ;
   var layers = [], down = [], up = [], soft = null, skyLevel = 0, screenKey = '';
   var frame = 0, simTime = 0, acc = 0, lastNow = 0, startAt = performance.now();
+  var clock = 0;       /* the scene's own time, s: slower on reading pages */
   var raf = 0, shown = false, built = '', boost = 1;
   var quality = 1, frames = 0, frameAcc = 0;
   /* the well only pulls while the pointer moves: STILL ms without a move and it lets go */
@@ -864,26 +885,39 @@ void main() {
     var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
       acceptNode: function (n) { return /\S/.test(n.nodeValue) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT; }
     });
+    /* the text folded in a closed <details> has a place on the page, but nobody sees it */
+    var folded = function (el) {
+      var d = el.closest('details:not([open])'), s = d && el.closest('summary');
+      return !!d && !(s && s.parentElement === d);
+    };
     for (var n = walker.nextNode(); n; n = walker.nextNode()) {
-      if (standsApart(n.parentElement)) continue;
+      if (folded(n.parentElement) || standsApart(n.parentElement)) continue;
       range.selectNodeContents(n);
       var r = range.getBoundingClientRect();
       if (r.width < 1 || r.height < 1) continue;
       found.push([r.left + scrollX, r.top + scrollY, r.right + scrollX, r.bottom + scrollY]);
     }
-    /* the lines and the runs of a paragraph, and the paragraphs that touch, make one block */
-    copyPage = mergeBoxes(found, 12);
+    /* a drawing with labels and no ground of its own is read like copy */
+    document.querySelectorAll('img[data-copy]').forEach(function (img) {
+      var r = img.getBoundingClientRect();
+      if (r.width > 1 && r.height > 1 && !folded(img)) {
+        found.push([r.left + scrollX, r.top + scrollY, r.right + scrollX, r.bottom + scrollY]);
+      }
+    });
+    /* the lines of a paragraph, the paragraphs that follow each other and the heading beside
+       them make one block, with the empty column under the heading */
+    copyPage = mergeBoxes(found, 280, 28);
   }
 
-  /* boxes nearer to each other than `join` (css px) become one */
-  function mergeBoxes(list, join) {
+  /* boxes nearer to each other than `across` and `down` (css px) become one */
+  function mergeBoxes(list, across, down) {
     var boxes = list.slice(), merged = true;
     while (merged) {
       merged = false;
       for (var i = 0; i < boxes.length && !merged; i++) {
         for (var j = i + 1; j < boxes.length; j++) {
           var a = boxes[i], b = boxes[j];
-          if (a[0] - join <= b[2] && b[0] - join <= a[2] && a[1] - join <= b[3] && b[1] - join <= a[3]) {
+          if (a[0] - across <= b[2] && b[0] - across <= a[2] && a[1] - down <= b[3] && b[1] - down <= a[3]) {
             boxes[i] = [Math.min(a[0], b[0]), Math.min(a[1], b[1]), Math.max(a[2], b[2]), Math.max(a[3], b[3])];
             boxes.splice(j, 1);
             merged = true;
@@ -897,24 +931,43 @@ void main() {
 
   function reading() { return calm && state.read > 0 && state.veil; }
 
+  /* how far around the copy the lens stays open: less on a small screen, where the text takes
+     the whole width, so that the grains come back between two sections and around the images */
+  function reach() {
+    var k = Math.min(1, canvas.clientWidth / 1100);
+    return [state.readX * k, state.readY * k];
+  }
+
   /* the blocks in view, from the top left of the canvas, a little wider than the glyphs;
      if they are too many, the nearest merge */
   function copyInView() {
     textN = 0;
     if (!reading()) return;
-    var W = canvas.clientWidth, H = canvas.clientHeight, reach = state.readReach, pad = 8;
+    var W = canvas.clientWidth, H = canvas.clientHeight, R = reach(), rx = R[0], ry = R[1], pad = 10;
     var seen = [];
     copyPage.forEach(function (b) {
       var x0 = b[0] - scrollX - pad, y0 = b[1] - scrollY - pad, x1 = b[2] - scrollX + pad, y1 = b[3] - scrollY + pad;
-      if (x1 > -reach && x0 < W + reach && y1 > -reach && y0 < H + reach) seen.push([x0, y0, x1, y1]);
+      if (x1 > -rx && x0 < W + rx && y1 > -ry && y0 < H + ry) seen.push([x0, y0, x1, y1]);
     });
-    for (var join = 24; seen.length > MAX_TEXT; join *= 2) seen = mergeBoxes(seen, join);
+    for (var join = 48; seen.length > MAX_TEXT; join *= 2) seen = mergeBoxes(seen, join, join);
     seen.forEach(function (b, k) { textBoxes.set(b, k * 4); });
     textN = seen.length;
   }
 
+  /* the same measure as the shaders', for the cursor */
+  function underCopy(x, y) {
+    var open = 1, R = reach();
+    for (var i = 0; i < textN; i++) {
+      var b = textBoxes.subarray(i * 4, i * 4 + 4);
+      var qx = Math.max(b[0] - x, x - b[2], 0) / R[0], qy = Math.max(b[1] - y, y - b[3], 0) / R[1];
+      var d = Math.min(1, Math.sqrt(qx * qx + qy * qy));
+      open *= d * d * (3 - 2 * d);
+    }
+    return 1 - open;
+  }
+
   /* the copy moves when the page reflows: width, images, fonts; with reduced motion the
-     still frame is drawn again when the page reflows or scrolls, for the haze to follow */
+     still frame is drawn again when the page reflows or scrolls, for the lens to follow */
   function reflowed() { textDirty = true; if (reduced) kick(); }
   if (calm) {
     window.addEventListener('resize', reflowed);
@@ -1206,7 +1259,7 @@ void main() {
       e[1] += 2.2 * Math.sin(t * 0.047 + 1.3);
       e[2] += 2.5 * Math.sin(t * 0.033 + 0.6);
     }
-    if (state.parallax) { e[0] += par.x * 6; e[1] -= par.y * 4; }
+    if (state.parallax) { e[0] += par.x * 6 * state.sway; e[1] -= par.y * 4 * state.sway; }
     lookAt(view, e, [NX / 2, NY / 2, 0.6 * NZ]);
     var aspect = canvas.width / Math.max(canvas.height, 1);
     perspective(proj, tanH, aspect, 1, camD + NZ + 60);
@@ -1242,16 +1295,20 @@ void main() {
 
     for (var i = 0; i < 5; i++) hover[i] += (hoverTarget[i] - hover[i]) * ease(0.3);
     /* wakes quickly when the pointer moves, lets go a little slower when it rests, and is
-       set to nothing once faint (the well's hold on the cells goes with it) */
-    mouse.kt = now - mouse.at < STILL ? 1 : 0;
+       set to nothing once faint (the well's hold on the cells goes with it); over the copy
+       it stays asleep */
+    mouse.kt = now - mouse.at < STILL ? 1 - underCopy(mouse.x, mouse.y) : 0;
     mouse.k += (mouse.kt - mouse.k) * ease(mouse.kt > mouse.k ? 0.1 : 0.35);
     if (!mouse.kt && mouse.k < 0.005) mouse.k = 0;
     par.x += (par.tx - par.x) * ease(1.2);
     par.y += (par.ty - par.y) * ease(1.2);
 
-    /* steady pace whatever the frame rate: RATE steps per second, at most 3 per frame */
+    /* steady pace whatever the frame rate: RATE steps per second, at most 3 per frame; slower
+       on reading pages, where the cursor in the margins wakes it up */
+    var pace = state.pace + (1 - state.pace) * mouse.k;
+    clock += dt / 1000 * pace;
     if (!state.paused && !reduced) {
-      acc += dt / 1000 * RATE;
+      acc += dt / 1000 * RATE * pace;
       for (var k = 0; k < 3 && acc >= 1; k++) { step(); acc -= 1; }
       acc = Math.min(acc, 1);
     }
@@ -1274,10 +1331,11 @@ void main() {
 
   function display(now) {
     buildScreen();
-    var t = (now - startAt) / 1000;
+    var t = clock;
     camera(t);
     var w = canvas.width, h = canvas.height, s = w / Math.max(canvas.clientWidth, 1);
-    var coc = 26 * state.dof * s;
+    var coc = 26 * state.dof * s, cssH = canvas.clientHeight;
+    copyInView();
 
     /* 1. every cell through the lens, each blur into its layer */
     gl.useProgram(P.points);
@@ -1300,9 +1358,12 @@ void main() {
     gl.uniform1f(U.points.u_time, t);
     gl.uniform1f(U.points.u_iri, state.iri);
     gl.uniform1f(U.points.u_cloudK, state.cloudK);
+    gl.uniform1f(U.points.u_readCoc, state.read * s);
+    setCopy(U.points);
     gl.bindVertexArray(vaoCells);
     /* the widest blur in the volume: layers it does not reach stay empty */
     var widest = coc * Math.max((focus - camD + 4) / Math.max(camD - 4, 1), (camD + NZ + 4 - focus) / (camD + NZ + 4));
+    if (textN) widest = Math.max(widest, state.read * s);
     layers.forEach(function (lv, k) {
       clearTarget(lv);
       if (k > 0 && widest < (1 << k)) return;
@@ -1352,14 +1413,7 @@ void main() {
     }
     unbind(2);
 
-    /* 3. the soft light (wide layers, glow, sky) at half resolution; on reading pages,
-       the haze under the copy: the level whose texels are nearest to state.haze css px */
-    var cssW = canvas.clientWidth, hz = 2;
-    for (var q = 3; q <= down.length - 2; q++) {
-      if (Math.abs(cssW / up[q].w - state.haze) < Math.abs(cssW / up[hz].w - state.haze)) hz = q;
-    }
-    hz = Math.min(hz, down.length - 2);
-    copyInView();
+    /* 3. the soft light (wide layers, glow, sky) at half resolution */
     gl.bindFramebuffer(gl.FRAMEBUFFER, soft.fbo);
     gl.viewport(0, 0, soft.w, soft.h);
     gl.useProgram(P.soft);
@@ -1368,22 +1422,16 @@ void main() {
     bind(2, layers[3].tex[0], U.soft.u_l3);
     bind(3, up[1].tex[0], U.soft.u_glow);
     bind(4, up[skyLevel].tex[0], U.soft.u_sky);
-    bind(5, up[hz].tex[0], U.soft.u_haze);
     gl.uniform2f(U.soft.u_dst, soft.w, soft.h);
     gl.uniform2f(U.soft.u_r2, layers[2].w, layers[2].h);
     gl.uniform2f(U.soft.u_r3, layers[3].w, layers[3].h);
     gl.uniform2f(U.soft.u_skyRes, up[skyLevel].w, up[skyLevel].h);
-    gl.uniform2f(U.soft.u_hazeRes, up[hz].w, up[hz].h);
     gl.uniform1f(U.soft.u_glowK, 1.4 * state.glow);
     gl.uniform1f(U.soft.u_skyK, 3.0 * state.sky);
     gl.uniform1f(U.soft.u_split, state.split);
-    gl.uniform4fv(U.soft.u_text, textBoxes);
-    gl.uniform1i(U.soft.u_textN, textN);
-    gl.uniform2f(U.soft.u_css, cssW, canvas.clientHeight);
-    gl.uniform1f(U.soft.u_read, state.read);
-    gl.uniform1f(U.soft.u_readReach, state.readReach);
+    setCopy(U.soft);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
-    unbind(6);
+    unbind(5);
 
     /* 4. night + soft light + the sharp grains */
     gl.bindFramebuffer(gl.FRAMEBUFFER, null);
@@ -1397,16 +1445,25 @@ void main() {
     gl.uniform1f(U.compose.u_fringe, state.fringe);
     gl.uniform1f(U.compose.u_dpr, s);
     gl.uniform1f(U.compose.u_readDim, state.readDim);
-    var H = canvas.clientHeight;
+    gl.uniform1f(U.compose.u_readSat, state.readSat);
+    gl.uniform1f(U.compose.u_readKnee, state.readKnee);
     var veilBox = function (loc, b) {
-      if (state.veil) gl.uniform4f(loc, b[0] * s, (H - b[3]) * s, b[2] * s, (H - b[1]) * s);
+      if (state.veil) gl.uniform4f(loc, b[0] * s, (cssH - b[3]) * s, b[2] * s, (cssH - b[1]) * s);
       else gl.uniform4f(loc, -1e5, -1e5, -1e5, -1e5);
     };
-    /* where the haze follows the copy, it replaces the veil of the header */
+    /* where the lens follows the copy, it replaces the veil of the header */
     veilBox(U.compose.u_veil, reading() ? [-1e5, -1e5, -1e5, -1e5] : veilCss);
     veilBox(U.compose.u_veil2, footCss);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
     unbind(2);
+  }
+
+  /* where the copy stands, for the two passes that give way to it */
+  function setCopy(u) {
+    gl.uniform4fv(u.u_text, textBoxes);
+    gl.uniform1i(u.u_textN, textN);
+    gl.uniform2f(u.u_css, canvas.clientWidth, canvas.clientHeight);
+    gl.uniform2fv(u.u_readReach, reach());
   }
 
   function kick() {
